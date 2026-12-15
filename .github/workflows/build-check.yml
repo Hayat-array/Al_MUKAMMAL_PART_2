@@ -1,0 +1,27 @@
+name: Next.js build smoke check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies (lockfile is not tracked)
+        run: npm install --no-audit --no-fund --package-lock=false
+      - name: Build without deployment
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/ci_placeholder
+        run: npm run build
