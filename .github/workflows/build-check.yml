@@ -22,4 +22,6 @@ jobs:
       - name: Install dependencies (lockfile is not tracked)
         run: npm install --no-audit --no-fund --package-lock=false
       - name: Build without deployment
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/ci_placeholder
         run: npm run build
